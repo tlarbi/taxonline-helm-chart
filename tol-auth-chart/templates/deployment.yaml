@@ -7,7 +7,6 @@ metadata:
 spec:
   replicas: {{ .Values.replicaCount }}
   revisionHistoryLimit: 3
-  revisionHistoryLimit: 3
   selector:
     matchLabels:
       {{- include "tol-auth.selectorLabels" . | nindent 6 }}
@@ -52,3 +51,4 @@ spec:
             periodSeconds: 5
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+

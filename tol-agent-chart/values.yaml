@@ -37,10 +37,11 @@ env:
   # HybridRetriever — hors du chemin de chat actuel. Aligné par cohérence.
   OPENSEARCH_INDEX: "taxonline_search"
   OPENSEARCH_USER: "admin"
-  # Ollama
-  OLLAMA_HOST: "ollama.ollama.svc.cluster.local"
-  OLLAMA_PORT: "11434"
-  EMBED_MODEL: "nomic-embed-text"
+  # Plus d'Ollama dans le cluster : OLLAMA_HOST/OLLAMA_PORT retirés (le
+  # code garde ses défauts, qui ne servent qu'à la sonde /ready).
+  # EMBED_MODEL retiré aussi : il annonçait "nomic-embed-text" dans
+  # /agent-config alors que les embeddings viennent de tol-embed
+  # (paraphrase-multilingual-mpnet-base-v2, défaut du code).
   # ── LLM Tiering ────────────────────────────────────────────────
   #
   # LLM_GENERATION_MODEL n'etait lu PAR PERSONNE avant le correctif du
@@ -55,23 +56,19 @@ env:
   #
   # Depuis config.py, un validateur aligne les deux noms et fait gagner
   # LLM_GENERATION_MODEL. Cette cle pilote reellement la generation.
-  LLM_PROVIDER: "groq"
   LLM_ROUTING_MODEL: "openai/gpt-oss-20b"
   LLM_GENERATION_MODEL: "openai/gpt-oss-120b"
   # Modele d'analyse de fichier (4e etage). Surtout PAS de famille
   # qwen3 : elle emet un bloc <think> que le prompt systeme interdit,
   # et il ressortait dans la reponse rendue au client.
   LLM_FILE_MODEL: "openai/gpt-oss-120b"
-  LLM_FALLBACK_MODEL: "mistral"
-  # Redis
-  REDIS_HOST: "redis.agent.svc.cluster.local"
-  REDIS_PORT: "6379"
+  # Redis : l'adresse vient de REDIS_URL (Vault, voir externalSecret).
+  # REDIS_HOST/REDIS_PORT, LLM_PROVIDER, LLM_FALLBACK_MODEL, LOG_LEVEL et
+  # ENVIRONMENT ont été retirés : aucun code ne les lisait.
   # App
-  LOG_LEVEL: "info"
-  ENVIRONMENT: "production"
   LITELLM_LOCAL_MODEL_COST_MAP: "True"
   # BFF — URL interne pour proxy vers tol-ingestion
-  TOL_INGESTION_URL: "http://tol-ingestion.ingestion.svc.cluster.local:8003"
+  TOL_INGESTION_URL: "http://tol-ingestion-staging.tol-staging.svc.cluster.local:8003"
   GRAPH_GRAPH_ENRICHMENT_ENABLED: "false"
 
   # ── Validation JWT ─────────────────────────────────────────────
@@ -224,7 +221,16 @@ ingressRag:
   proxyBodySize: "50m"
   proxyReadTimeout: "300"
   proxySendTimeout: "300"
+  # Origines autorisées par NGINX (annotation cors-allow-origin). C'est
+  # l'ingress qui répond au navigateur EN PREMIER : une origine absente
+  # d'ici est refusée même si elle figure dans CORS_ALLOWED_ORIGINS (env
+  # de l'application, plus haut). Les deux listes doivent rester alignées.
+  # Ajouter une origine = une surcharge dans le gitops, plus de retouche
+  # du template. legal-taxonline.com n'y est PAS : à ajouter seulement si
+  # le site Drupal appelle l'API depuis le navigateur.
+  corsAllowOrigins: "https://chat.taxonlineai.com,https://rag.taxonlineai.com"
 
 # ── Proxy overrides ────────────────────────────────────────────────
 proxyOverrides:
   noProxy: "localhost,127.0.0.1,10.42.0.0/16,10.43.0.0/16,.svc,.svc.cluster.local,api.groq.com,huggingface.co,api.anthropic.com"
+

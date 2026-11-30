@@ -25,7 +25,7 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-connect-timeout: "10"
     nginx.ingress.kubernetes.io/proxy-buffering: "off"
     nginx.ingress.kubernetes.io/enable-cors: "true"
-    nginx.ingress.kubernetes.io/cors-allow-origin: "https://chat.taxonlineai.com,https://rag.taxonlineai.com"
+    nginx.ingress.kubernetes.io/cors-allow-origin: {{ .Values.ingressRag.corsAllowOrigins | default "https://chat.taxonlineai.com,https://rag.taxonlineai.com" | quote }}
     nginx.ingress.kubernetes.io/cors-allow-methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
     nginx.ingress.kubernetes.io/cors-allow-headers: "Authorization,Content-Type,Accept,Cache-Control,Pragma"
     nginx.ingress.kubernetes.io/cors-allow-credentials: "true"
@@ -48,3 +48,4 @@ spec:
             port:
               number: {{ .Values.service.port }}
 {{- end }}
+
