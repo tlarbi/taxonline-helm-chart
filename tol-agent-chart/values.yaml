@@ -184,6 +184,13 @@ externalSecret:
       remoteRef:
         key: taxonline/staging/agent
         property: RESEND_API_KEY       
+    # Notifications push — clé du compte de service Firebase (JSON entier).
+    # Lue par app/api/push.py. Absente de Vault, la synchronisation de
+    # TOUT ce Secret échoue : poser la clé dans Vault AVANT de déployer.
+    - secretKey: FCM_SERVICE_ACCOUNT_JSON
+      remoteRef:
+        key: taxonline/staging/agent
+        property: FCM_SERVICE_ACCOUNT_JSON
 
 # ── Network Policy ────────────────────────────────────────────────
 networkPolicy:
@@ -233,4 +240,5 @@ ingressRag:
 # ── Proxy overrides ────────────────────────────────────────────────
 proxyOverrides:
   noProxy: "localhost,127.0.0.1,10.42.0.0/16,10.43.0.0/16,.svc,.svc.cluster.local,api.groq.com,huggingface.co,api.anthropic.com"
+
 
