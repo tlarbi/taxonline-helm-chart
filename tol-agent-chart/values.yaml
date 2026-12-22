@@ -188,6 +188,10 @@ externalSecret:
       remoteRef:
         key: taxonline/staging/agent
         property: MISTRAL_API_KEY
+    - secretKey: QWEN_API_KEY
+      remoteRef:
+        key: taxonline/staging/agent
+        property: QWEN_API_KEY
     # Notifications push — clé du compte de service Firebase (JSON entier).
     # Lue par app/api/push.py. Absente de Vault, la synchronisation de
     # TOUT ce Secret échoue : poser la clé dans Vault AVANT de déployer.
