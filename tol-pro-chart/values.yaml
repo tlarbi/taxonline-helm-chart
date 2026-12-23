@@ -1,0 +1,44 @@
+# Valeurs par défaut — surchargées par taxonline-gitops/charts/<env>/tol-pro-values.yaml
+image:
+  repository: ghcr.io/tlarbi/tol-pro
+  tag: latest
+  pullPolicy: Always
+
+replicaCount: 1
+
+imagePullSecrets: []
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Configuration d'exécution du front (écrite dans config.js au démarrage)
+env:
+  HISSAB_API_BASE_URL: /api
+  HISSAB_API_MODE: mock
+  HISSAB_AUTH_MODE: mock
+  HISSAB_KEYCLOAK_URL: ""
+  HISSAB_KEYCLOAK_REALM: ""
+  HISSAB_KEYCLOAK_CLIENT_ID: ""
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+ingress:
+  enabled: false
+  className: nginx
+  host: ""
+  tlsSecret: ""
+  annotations: {}
+
+# Certificat Let's Encrypt géré par cert-manager, dans le chart (pas d'apply manuel)
+certificate:
+  enabled: false
+  issuer: letsencrypt-prod
+
+

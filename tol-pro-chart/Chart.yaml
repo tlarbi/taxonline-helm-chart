@@ -1,0 +1,7 @@
+apiVersion: v2
+name: tol-pro
+description: TaxOnline Pro (Hissab) — front web de gestion et pré-comptabilité
+type: application
+version: 1.0.0
+appVersion: "0.1.0"
+
